@@ -47,3 +47,40 @@ position = "bottom-right"
 
 [ui.sound]
 enabled = true
+
+# Workspaces keep herdr defaults: prefix+w picker (also crosses machines),
+# prefix+shift+n new, prefix+shift+w rename, prefix+shift+d close.
+[keys]
+switch_workspace = "prefix+shift+1..9"  # jump to workspace N
+focus_agent      = "prefix+alt+1..9"    # jump to agent N
+
+# Worktrunk: prefix+shift+<letter>, none collide with herdr defaults.
+[[keys.command]]
+key = "prefix+shift+g"  # replaces built-in "new worktree"
+type = "plugin_action"
+command = "worktrunk.open"
+description = "worktree: switch / create (default branch)"
+
+[[keys.command]]
+key = "prefix+shift+c"
+type = "plugin_action"
+command = "worktrunk.open-current"
+description = "worktree: switch / create (current branch)"
+
+[[keys.command]]
+key = "prefix+shift+b"
+type = "plugin_action"
+command = "worktrunk.open-with-remotes"
+description = "worktree: switch / create (incl. remote branches)"
+
+[[keys.command]]
+key = "prefix+shift+m"
+type = "plugin_action"
+command = "worktrunk.merge"
+description = "worktree: merge into target (squash)"
+
+[[keys.command]]
+key = "prefix+shift+e"
+type = "plugin_action"
+command = "worktrunk.remove"
+description = "worktree: remove"
