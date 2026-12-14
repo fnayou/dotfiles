@@ -146,3 +146,4 @@ Use numbered filenames in sequence:
 | [0086](0086-rex-theme-imported-manually.md) | Rex theme tracked as an import source and activated by hand | Accepted |
 | [0087](0087-fzf-history-delete-ctrl-x-exclude.md) | Delete fzf Ctrl+R history entries with `ctrl-x` and `exclude` | Accepted |
 | [0088](0088-pi-agent-zsh-completion.md) | Author a read-only zsh completion for the pi CLI | Accepted |
+| [0089](0089-herdr-worktrunk-keys.md) | Herdr Worktrunk and workspace keybindings | Accepted |

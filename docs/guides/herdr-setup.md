@@ -34,6 +34,36 @@ Herdr loads `~/.config/herdr/config.toml` automatically on startup. No manual ac
 | `ui.sound.enabled` | `true` | Sound notifications enabled |
 | `update.channel` | `stable` | Herdr update channel |
 
+### Keybindings
+
+Keybindings live in the same `config.toml`. Two tables configure them: a `[keys]` table for
+built-in key ranges, and repeated `[[keys.command]]` entries for command bindings. The keybinding
+ladder is `prefix+shift+<letter>` for Worktrunk worktree actions, `prefix+shift+1..9` to jump to
+workspace N, and `prefix+alt+1..9` to jump to agent N.
+
+| Key | Action | Notes |
+|---|---|---|
+| `prefix+shift+g` | `worktrunk.open` | **Replaces the built-in `new_worktree` binding** — worktree switch / create on the default branch |
+| `prefix+shift+c` | `worktrunk.open-current` | Worktree switch / create on the current branch |
+| `prefix+shift+b` | `worktrunk.open-with-remotes` | Worktree switch / create including remote branches |
+| `prefix+shift+m` | `worktrunk.merge` | Merge the worktree into its target branch (squash) |
+| `prefix+shift+e` | `worktrunk.remove` | Remove the worktree |
+| `prefix+shift+1..9` | `switch_workspace` | Jump to workspace 1–9 |
+| `prefix+alt+1..9` | `focus_agent` | Jump to agent 1–9 |
+
+Notes:
+
+- `prefix+shift+g` deliberately replaces Herdr's built-in `new_worktree` default binding.
+  Worktrunk's `worktrunk.open` covers worktree creation, so the built-in binding is redundant.
+- The other keys do not collide with Herdr 0.9.5 defaults: the built-in command defaults are
+  `prefix+c` and `prefix+e` (without shift), and `switch_workspace` / `focus_agent` are unbound
+  by default.
+- Command bindings use `type = "plugin_action"`: Herdr forwards the action to the Worktrunk
+  plugin. A typo in the action name fails at invocation, not at config load — `herdr config check`
+  prints `config: ok` even for an unknown plugin action name.
+- The running Herdr server keeps the old keymap until it reloads: run `herdr server reload-config`
+  (or restart Herdr) after editing the file.
+
 ---
 
 ## 3. Platform notes
