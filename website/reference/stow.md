@@ -20,7 +20,7 @@ stow/
 │   ├── ghostty/     # Ghostty terminal config + Catppuccin theme
 │   ├── git/         # Git config templates
 │   ├── herdr/       # Herdr multiplexer config + Catppuccin overrides
-│   ├── rex/         # Rex terminal Catppuccin theme (import source, not stowed by default)
+│   ├── rex/         # Rex terminal config: init.lua keybindings + theme import source, stowed
 │   └── zsh/         # Zsh config (shared + macOS / Arch per-OS layer, runtime OS detection)
 ├── macos/           # macOS-specific config only
 │   ├── ghostty/     # Ghostty macOS-only options (macos.ghostty)
