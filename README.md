@@ -29,8 +29,8 @@ palette with a blue accent.
 ```
 Claude Code operating layer:  complete
 GNU Stow packages:            see stow/common/ and stow/macos/ (source of truth; arch/ and debian/ are empty)
-Stowed to $HOME:              all stow/common/ packages except rex, plus stow/macos/ghostty on macOS
-Not stowed:                   stow/common/rex (theme imported into Rex by hand), other stow/macos/ packages (the Terminal.app profile is deployed with a task)
+Stowed to $HOME:              all stow/common/ packages, plus stow/macos/ghostty on macOS
+Not stowed:                   other stow/macos/ packages (the Terminal.app profile is deployed with a task)
 Home directory:               changed only by those symlinks and by tasks you run yourself
 ```
 
@@ -69,7 +69,7 @@ are currently empty.
 | **herdr** | Herdr agent multiplexer — theme, terminal, UI, toast | [README](stow/common/herdr/README.md) | [guide](docs/guides/herdr-setup.md) |
 | **nvim** | Neovim config — Catppuccin Macchiato (Lua), managed plugins | [README](stow/common/nvim/README.md) | — |
 | **omp** | Oh My Posh prompt — segments + Catppuccin Macchiato palette | [README](stow/common/omp/README.md) | — |
-| **rex** | Rex terminal theme — Catppuccin Macchiato with blue accent, imported by hand (not stowed by default) | [README](stow/common/rex/README.md) | [guide](docs/guides/rex-setup.md) |
+| **rex** | Rex terminal config — keybindings plus the Catppuccin Macchiato theme (theme imported by hand) | [README](stow/common/rex/README.md) | [guide](docs/guides/rex-setup.md) |
 | **terminal** | macOS Terminal.app profile — Catppuccin Macchiato colors and JetBrainsMono Nerd Font Mono; not stowed, deployed with `task terminal:sync` | [macOS README](stow/macos/terminal/README.md) | [guide](docs/guides/terminal-app-setup.md) |
 | **zsh** | Layered Zsh config — path, history, plugins, tools, prompt, per-OS layers, go-task completion | [README](stow/common/zsh/README.md) | [guide](docs/guides/zsh-setup.md) |
 
@@ -128,7 +128,7 @@ overwrites existing files. See the [Stow usage guide](docs/stow-usage.md) for fu
 
 ## Safety
 
-- All `stow/common/` packages except `rex`, plus `stow/macos/ghostty` on macOS, are stowed; symlinks point from `$HOME` into the repo.
+- All `stow/common/` packages, plus `stow/macos/ghostty` on macOS, are stowed; symlinks point from `$HOME` into the repo.
 - Stow and symlink operations happen only with explicit per-session approval and a reviewed plan.
 - Tasks that write outside the repository (`codex:sync`, `terminal:sync`, `hooks:install`) are a dry run first and need `--apply`.
 - No secrets, credentials, or private hostnames are committed.

@@ -1,20 +1,23 @@
 # Rex Package Setup Guide
 
-This guide explains how to give [Rex](https://www.superlogical.com/rex/) the Catppuccin Macchiato theme with a blue accent. It is written for a human user, not for implementation agents.
+This guide explains how to give [Rex](https://www.superlogical.com/rex/) the Catppuccin Macchiato theme with a blue accent and the tracked `init.lua` keybindings. It is written for a human user, not for implementation agents.
 
-Rex is a beta. Setting names, action names and where Rex stores themes can change between builds. This guide was written against **Rex Beta 0.1.0** on macOS.
+Rex is a preview. Setting names, action names and where Rex stores themes can change between builds. This guide was written against **Rex 1.0.0-preview.1** (commit `011a9bd`, API revision 31) and **Rex Beta 0.1.0** on macOS.
 
 ---
 
 ## 1. What this package manages
 
-The `stow/common/rex/` package holds one file:
+The `stow/common/rex/` package holds two files:
 
-| Repository file | Optional symlink at | Purpose |
+| Repository file | Symlink at | Purpose |
 |---|---|---|
+| `stow/common/rex/.config/rex/init.lua` | `~/.config/rex/init.lua` | Keybindings, read by the Rex server at load |
 | `stow/common/rex/.config/rex/themes/catppuccin-macchiato-blue` | `~/.config/rex/themes/catppuccin-macchiato-blue` | Ghostty-format theme: Catppuccin Macchiato palette, blue `#8aadf4` cursor and selection |
 
-Rex does **not** read that path by itself. Rex keeps imported themes in its own app preferences and has no `init.lua` setting for a theme, so the file is an **import source**. Stowing it is optional: you can import straight from the repository checkout.
+Rex reads `~/.config/rex/init.lua` automatically on server start and after `rex config reload`. Changes to it are picked up by stowing the package (section 7) and reloading.
+
+Rex does not read the theme file by itself. Rex keeps imported themes in its own app preferences and has no `init.lua` setting for a theme, so the file is an **import source** (sections 4–6, ADR 0086).
 
 The theme file is the same palette as `stow/common/ghostty/.config/ghostty/themes/catppuccin-macchiato` (ADR 0068). Only `cursor-color` and `selection-background` differ: blue instead of rosewater.
 
@@ -22,8 +25,8 @@ The theme file is the same palette as `stow/common/ghostty/.config/ghostty/theme
 
 ## 2. Platform notes
 
-- [macOS] Rex Beta runs on macOS here. The Settings paths below and Rex's preferences under `~/Library/` are macOS-only.
-- [Arch] [Debian] Rex ships Linux packages, but this repository does not use Rex there. The theme file itself is platform-neutral.
+- [macOS] Rex runs on macOS here. The Settings paths below and Rex's preferences under `~/Library/` are macOS-only. Keybindings that use `cmd` are for the macOS client.
+- [Arch] [Debian] Rex ships Linux packages, but this repository does not use Rex there. Both package files are platform-neutral.
 - Installing Rex is out of scope for this guide.
 
 ---
@@ -31,7 +34,8 @@ The theme file is the same palette as `stow/common/ghostty/.config/ghostty/theme
 ## 3. Before you start
 
 - Rex ships a migrated copy of the Ghostty `catppuccin-macchiato` theme on first launch if you use Ghostty. Keep it: it is your rollback target.
-- Check the Rex build in **Settings > Developer > App Version**. This guide assumes 0.1.0.
+- Check the Rex build in **Settings > Developer > App Version**. This guide assumes `1.0.0-preview.1`.
+- If `~/.config/rex/init.lua` is a real file (it is, before section 7), port your edits into the repository before stowing.
 
 ---
 
@@ -72,56 +76,109 @@ Optional: **Settings > Interface > Appearance > Tint with theme** applies the th
 
 ---
 
-## 7. Optional: stow the theme file
+## 7. Stow the package (keybindings and theme)
 
-Only do this if you want the file at `~/.config/rex/themes/`. It does not change Rex.
+Migrate from the real `init.lua` to the repository-tracked, stowed symlink. Each risky step is marked.
 
-`~/.config/rex/` may already contain a real `init.lua`. Stow with `--no-folding` so it links the file and leaves `init.lua` alone.
+1. Check the live file matches the tracked copy (they must be identical):
 
-1. Dry run, from the repository root:
+```bash
+diff ~/.config/rex/init.lua stow/common/rex/.config/rex/init.lua
+```
+
+   No output means identical. If it differs, your live file has changes the repository does not know — stop and port them into `stow/common/rex/.config/rex/init.lua` first.
+
+2. Move the real file aside so Stow can create the symlink:
+
+   ⚠️  MANUAL STEP — review before running
+```bash
+mv ~/.config/rex/init.lua ~/.config/rex/init.lua.pre-stow
+```
+
+3. Dry run, from the repository root:
 
 ```bash
 stow --dir=stow/common --target="$HOME" --no-folding --simulate rex
 ```
 
-2. If the output lists only `.config/rex/themes/catppuccin-macchiato-blue` and no conflict, install:
+   Expect exactly two `LINK:` lines — `.config/rex/init.lua` and `.config/rex/themes/catppuccin-macchiato-blue` — and no conflict. Exit code 0.
 
-⚠️  MANUAL STEP — run only after reviewing the dry-run output
+4. Install:
+
+   ⚠️  MANUAL STEP — run only after reviewing the dry-run output
 ```bash
 stow --dir=stow/common --target="$HOME" --no-folding rex
 ```
 
-If the dry run reports a conflict, stop and resolve it by hand. Never use `stow --adopt`.
+   **`--no-folding` is required** so `~/.config/rex` stays a real directory. **`stow --adopt` is forbidden.**
+
+5. Validate and reload:
+
+```bash
+rex config check      # expect: bindings: 12
+rex config reload
+rex keymap            # expect: 12 bindings total
+```
 
 ---
 
-## 8. Check the result
+## 8. Changing keybindings
+
+`~/.config/rex/init.lua` is the repository file (a symlink into `stow/common/rex/`), so edits apply to both at once:
+
+1. Edit `stow/common/rex/.config/rex/init.lua` (or the symlink).
+2. `rex config check` — fix any error it reports.
+3. `rex config reload`.
+
+Shortcuts you set with **Change Shortcut…** (or the shortcuts editor) live in Rex's app preferences, win over `init.lua`, and are **not tracked** in this repository (ADR 0090).
+
+---
+
+## 9. Check the result
 
 - Background is the dark Macchiato base (`#24273a`), text is `#cad3f5`.
 - The cursor and selection are blue, not rosewater.
 - Blue in `ls`, git and prompt output matches your other terminals.
 - The active pane edge is blue, and tab shell icons use the accent.
+- `rex keymap` lists the bindings.
 
 ---
 
-## 9. Rollback
+## 10. Rollback
 
 1. Select the migrated `catppuccin-macchiato` theme (or any other) in **Settings > Themes > Dark Mode**.
 2. Delete the `catppuccin-macchiato-blue` entry in **Settings > Themes**.
 3. Put the two accent settings in section 6 back to your previous values.
-4. If you stowed the file, dry-run the removal first:
+4. If you stowed the package, dry-run the removal first:
 
 ```bash
 stow --dir=stow/common --target="$HOME" --no-folding --simulate -D rex
 ```
 
-⚠️  MANUAL STEP — run only after reviewing the dry-run output
+   ⚠️  MANUAL STEP — run only after reviewing the dry-run output
 ```bash
 stow --dir=stow/common --target="$HOME" --no-folding -D rex
 ```
 
+5. Restore the real file:
+
+   ⚠️  MANUAL STEP — review before running
+```bash
+mv ~/.config/rex/init.lua.pre-stow ~/.config/rex/init.lua
+```
+
+6. `rex config reload`.
+
 ---
 
-## 10. After a Rex update
+## 11. After a Rex update
 
-Re-check the menu paths in section 6 and the import step. If Rex adds a theme folder or an `init.lua` theme key, the setup can become automatic; see ADR 0086 for why it is manual today.
+Re-check the menu paths in section 6 and the import step. If Rex adds a theme folder or an `init.lua` theme key, the setup can become automatic; see ADR 0086 for why the theme import is manual today.
+
+Also confirm the stowed symlink survived the update:
+
+```bash
+ls -l ~/.config/rex/init.lua
+```
+
+It must still be a symlink into the repository. If a Rex update or an onboarding run replaced it with a real file, diff it against `stow/common/rex/.config/rex/init.lua`, port any new changes into the repository, and re-stow (section 7).

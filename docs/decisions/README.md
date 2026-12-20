@@ -147,3 +147,4 @@ Use numbered filenames in sequence:
 | [0087](0087-fzf-history-delete-ctrl-x-exclude.md) | Delete fzf Ctrl+R history entries with `ctrl-x` and `exclude` | Accepted |
 | [0088](0088-pi-agent-zsh-completion.md) | Author a read-only zsh completion for the pi CLI | Accepted |
 | [0089](0089-herdr-worktrunk-keys.md) | Herdr Worktrunk and workspace keybindings | Accepted |
+| [0090](0090-rex-init-lua-stowed.md) | Rex `init.lua` is tracked and stowed | Accepted |

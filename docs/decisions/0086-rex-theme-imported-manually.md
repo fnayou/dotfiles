@@ -31,3 +31,5 @@ highlight color, shell icon theme).
   two differing keys.
 - If Rex gains a theme folder or an `init.lua` theme key, activation can be automated by a new
   decision. A `task rex:sync` target would need its own PRD.
+- The stow status of the package is tracked separately: ADR 0090 stows the package including
+  `init.lua`; the theme import stays manual.
