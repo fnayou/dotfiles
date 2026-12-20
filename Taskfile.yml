@@ -75,7 +75,7 @@ tasks:
       - stow --dir=stow/{{.AREA}} --target="$HOME" --simulate {{.PACKAGE}}
 
   changelog:
-    desc: "Regenerate CHANGELOG.md from Conventional Commits (git-cliff) — writes the file in place"
+    desc: "Regenerate CHANGELOG.md from Conventional Commits (git-cliff) — writes the file in place; after a release regenerate the brand art too (ADR 0055)"
     silent: true
     preconditions:
       - sh: command -v git-cliff >/dev/null 2>&1

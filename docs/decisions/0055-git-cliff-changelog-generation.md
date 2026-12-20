@@ -58,3 +58,8 @@ versions inside dotfiles.
   per-machine bookkeeping is introduced.
 - `cliff.toml` and `CHANGELOG.md` are tracked in the repo; `CHANGELOG.md` is not
   generated until `git-cliff` is installed and `task changelog` is run.
+- A release makes `brand/generated/` stale on its own: the generated architecture
+  diagram embeds the latest version parsed from `CHANGELOG.md`
+  (`scripts/art/facts.py`), so the release commit changes it. Run
+  `task brand:generate` in the release PR before merging — otherwise the
+  Brand freshness CI check fails (seen on release v2026.12, PR #105).
