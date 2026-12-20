@@ -5,6 +5,53 @@ Commits via [git-cliff](https://git-cliff.org). Do not edit by hand.
 
 Versioning is CalVer (`vYYYY.MM`) — see the git-cliff config for rationale.
 
+## [2026.12] - 2026-12-20
+
+### Features
+
+- **terminal**: Add Terminal.app Macchiato profile and terminal:sync task
+- **art**: Generate brand art and the architecture diagram
+- **art**: Remind the operator to regenerate art
+- **art**: Regenerate the brand images and check them in CI
+- **rex**: Add Catppuccin Macchiato theme with blue accent
+- **zsh**: Delete history entries from the fzf Ctrl+R picker with ctrl-x
+- **zsh**: Add read-only completion for the pi coding agent CLI
+- **herdr**: Add worktrunk and workspace keybindings
+- **rex**: Track init.lua keybindings and stow the rex package
+
+### Bug Fixes
+
+- **zsh**: Add LM Studio bin to PATH before the lms completion guard
+- **terminal**: Use the Mono Nerd Font variant so Terminal.app renders icons
+- **art**: Word the hook context for a message that arrives after the command
+- **site**: Use favicon as header icon
+- **site**: Render square header icon PNG
+
+### Documentation
+
+- **plans**: Add Terminal.app profile PRD, architecture and plan
+- **reviews**: Add implementation re-review 0101 and complete plan 0035
+- **agents**: Name Conventional Commits as the commit and PR title rule
+- **plans**: Add generated art PRD, architecture and plan
+- **art**: Add the art guide, website page and ADR
+- **reviews**: Add the art implementation reviews and clarify the privacy wording
+- **art**: Record the live reminder test results
+- **readme**: Refresh status, add the architecture link, commands and structure
+- **plans**: Mark plan 0036 complete
+- Add GitHub community standards files
+- **art**: Regenerate banner and social preview for the new ADR count
+- **site**: Rebuild public site with Zensical
+- **zsh**: Document completion features
+
+### Build & Tooling
+
+- Add Dependabot version updates for GitHub Actions
+- Bump the github-actions group with 4 updates
+
+### Chores
+
+- **deps**: Bump zensical to 0.1.7 and refresh GitHub Actions
+
 ## [2026.10] - 2026-10-20
 
 ### Features
