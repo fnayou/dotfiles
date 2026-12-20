@@ -33,7 +33,7 @@
   </g>
   <g transform="translate(802 430)">
     <rect width="382" height="88" rx="14" fill="#1e2030" stroke="#363a4f" stroke-width="2"/>
-    <text x="22" y="39" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" fill="#8aadf4">v2026.10</text>
+    <text x="22" y="39" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" fill="#8aadf4">v2026.12</text>
     <text x="22" y="66" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2" fill="#b8c0e0">CURRENT RELEASE</text>
   </g>
   <text x="96" y="558" font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="16" fill="#a5adcb">GNU Stow  /  Catppuccin Macchiato  /  Blue accent</text>
