@@ -92,7 +92,8 @@ The tell is that `exec zsh` "fixes" it while a new terminal window does not.
 **`N of M file(s) not linked into $HOME`** — you pulled commits that added new files to a package
 that was stowed earlier. Symlinks are per-file, so new files need a new stow run. Platform-area
 packages (`stow/<os>/`) are checked only on their own OS and reported as `<area>/<package>` (for
-example `macos/ghostty`); use the area as `<area>` and the bare package name as `<package>`. Dry-run
+example `macos/ghostty`); use the area as `<area>` and the bare package name as `<package>`. Files a
+package's `.stow-local-ignore` excludes are not counted, as Stow never links them. Dry-run
 first:
 
 ```bash

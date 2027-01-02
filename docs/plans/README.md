@@ -96,3 +96,4 @@ These values mirror `docs/claude/DOCUMENT-LIFECYCLE.md`, which is the canonical 
 | [0035](0035-terminal-app-profile.md) | macOS Terminal.app Profile | Complete |
 | [0036](0036-generated-art-and-architecture-diagram.md) | Generated Brand Art and Architecture Diagram | Complete |
 | [0037](0037-project-presentation-and-zensical-site.md) | Project Presentation and Zensical Website | Complete — implementation review [0109](../reviews/0109-project-presentation-implementation-review.md), no blocking issues |
+| [0043](0043-doctor-honours-stow-local-ignore.md) | Doctor Honours Each Package's `.stow-local-ignore` | Complete — implementation review [0115](../reviews/0115-doctor-stow-local-ignore-implementation-review.md) |

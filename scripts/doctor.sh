@@ -60,6 +60,48 @@ resolve_link() {
   esac
 }
 
+# Print the files of package directory $1 (with trailing slash) that GNU Stow
+# would link, one absolute path per line, sorted. When the package has a
+# .stow-local-ignore, its patterns are applied with Stow's own rules (Stow 2.4.1,
+# Stow.pm ignore and compile_ignore_regexps): a pattern without "/" is matched
+# against the basename as ^(re)$; a pattern with "/" against "/<relative path>"
+# as (^|/)(re)(/|$); a file is dropped when it or any parent directory matches;
+# .stow-local-ignore itself is always dropped. Without one, the file list is
+# returned as is and the caller's fixed skip list applies.
+list_stowable() {
+  local pkg_dir=$1 ignore_file="${1}.stow-local-ignore"
+  if [[ ! -f "$ignore_file" ]]; then
+    find "$pkg_dir" -type f | sort
+    return
+  fi
+  find "$pkg_dir" -type f | sort | perl -e '
+    my ($pkg, $ignore) = @ARGV;
+    @ARGV = ();
+    open(my $fh, "<", $ignore) or die "cannot read $ignore\n";
+    my (@seg, @path);
+    while (my $line = <$fh>) {
+      chomp $line;
+      $line =~ s/^\s+|\s+$//g;
+      next if $line eq "" || $line =~ /^#/;
+      if (index($line, "/") < 0) { push @seg, $line } else { push @path, $line }
+    }
+    push @path, "^/\\.stow-local-ignore\$";
+    my $seg_re  = @seg  ? qr/^(@{[join "|", @seg]})$/      : undef;
+    my $path_re = @path ? qr/(^|\/)(@{[join "|", @path]})(\/|$)/ : undef;
+    FILE: while (my $file = <STDIN>) {
+      chomp $file;
+      my $rel = substr($file, length $pkg);
+      my @parts = split m{/}, $rel;
+      for my $i (0 .. $#parts) {
+        my $sub = join "/", @parts[0 .. $i];
+        next FILE if defined $path_re && "/$sub" =~ $path_re;
+        next FILE if defined $seg_re  && $parts[$i] =~ $seg_re;
+      }
+      print "$file\n";
+    }
+  ' "$pkg_dir" "$ignore_file"
+}
+
 # --- Environment -------------------------------------------------------------
 
 section "Environment"
@@ -131,11 +173,18 @@ for area in "${AREAS[@]}"; do
     linked=0
     managed=0
 
+    has_ignore=0
+    [[ -f "${pkg_dir}.stow-local-ignore" ]] && has_ignore=1
+
     while IFS= read -r file; do
       rel=${file#"$pkg_dir"}
-      case "$rel" in
-        README.md | .stow-local-ignore | *.example | tests/*) continue ;;
-      esac
+      # Fixed skip list only for a package without .stow-local-ignore;
+      # otherwise list_stowable has already applied the package's own rules.
+      if [[ $has_ignore -eq 0 ]]; then
+        case "$rel" in
+          README.md | .stow-local-ignore | *.example | tests/*) continue ;;
+        esac
+      fi
       managed=$((managed + 1))
       target="$HOME/$rel"
 
@@ -151,7 +200,7 @@ for area in "${AREAS[@]}"; do
         missing=$((missing + 1))
         [[ $VERBOSE -eq 1 ]] && note "not linked: ~/$rel"
       fi
-    done < <(find "$pkg_dir" -type f | sort)
+    done < <(list_stowable "$pkg_dir")
 
     if [[ $managed -eq 0 ]]; then
       skip "$label (no stowable files)"
