@@ -12,8 +12,9 @@ a human user, not for implementation agents.
 | `stow/common/codex/.codex/themes/catppuccin-macchiato-blue.tmTheme` | `~/.codex/themes/catppuccin-macchiato-blue.tmTheme` | GNU Stow symlink, package `codex` |
 | `stow/common/codex/.codex/config.toml` | `~/.codex/config.toml` | **Not stowed.** Propagated by `task codex:sync` (see §7) |
 
-The config template holds portable Codex CLI preferences only: model defaults, hooks enablement,
-theme name, colored status line output and item order. Stowing the config is prohibited on purpose:
+The config template holds portable Codex CLI preferences only: model defaults, sandbox policy
+(`workspace-write` with network access on, approvals asked of the user), hooks enablement, theme
+name, colored status line output and item order. Stowing the config is prohibited on purpose:
 Codex writes generated state (`[projects]` trust paths, `[hooks.state]` hashes,
 `[tui.model_availability_nux]`, `screen_reader_detection_done`) into the live config, and a symlink
 would deliver those machine-specific absolute paths into this repository.
